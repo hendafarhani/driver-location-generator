@@ -35,10 +35,10 @@ class DriverLocationPublisherImplTest {
         kafkaTemplate = mock(KafkaTemplate.class);
         KafkaTopicProperties topics = new KafkaTopicProperties();
         topics.setDriverLocationUpdated("driver-location-updated");
-        topics.setDriverEnteredZone("driver-entered-zone");
+        topics.setDriverZoneEntered("driver-zone-entered");
         topics.setDriverReachedPickup("driver-reached-pickup");
         topics.setDriverReachedDestination("driver-reached-destination");
-        topics.setDriverBecameAvailable("driver-became-available");
+        topics.setDriverAvailable("driver-available");
         publisher = new DriverLocationPublisherImpl(kafkaTemplate, topics);
     }
 
@@ -89,7 +89,7 @@ class DriverLocationPublisherImplTest {
         publisher.publishBecameAvailable("driver-1");
 
         verify(kafkaTemplate).send(
-                org.mockito.ArgumentMatchers.eq("driver-entered-zone"),
+                org.mockito.ArgumentMatchers.eq("driver-zone-entered"),
                 org.mockito.ArgumentMatchers.eq("driver-1"),
                 eventCaptor.capture());
         verify(kafkaTemplate).send(
@@ -101,7 +101,7 @@ class DriverLocationPublisherImplTest {
                 org.mockito.ArgumentMatchers.eq("driver-1"),
                 eventCaptor.capture());
         verify(kafkaTemplate).send(
-                org.mockito.ArgumentMatchers.eq("driver-became-available"),
+                org.mockito.ArgumentMatchers.eq("driver-available"),
                 org.mockito.ArgumentMatchers.eq("driver-1"),
                 eventCaptor.capture());
         verify(kafkaTemplate, times(4)).send(

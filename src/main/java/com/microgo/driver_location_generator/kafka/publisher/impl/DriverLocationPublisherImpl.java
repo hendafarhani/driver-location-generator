@@ -28,7 +28,7 @@ public class DriverLocationPublisherImpl implements DriverLocationPublisher {
     @Override
     public void publishZoneEntered(DriverGeoState state) {
         kafkaTemplate.send(
-                topics.getDriverEnteredZone(),
+                topics.getDriverZoneEntered(),
                 state.getDriverId(),
                 DriverLocationEventMapper.toDriverEnteredZoneEvent(state, Instant.now()));
     }
@@ -52,7 +52,7 @@ public class DriverLocationPublisherImpl implements DriverLocationPublisher {
     @Override
     public void publishBecameAvailable(String driverId) {
         kafkaTemplate.send(
-                topics.getDriverBecameAvailable(),
+                topics.getDriverAvailable(),
                 driverId,
                 DriverLocationEventMapper.toDriverBecameAvailableEvent(driverId, Instant.now()));
     }

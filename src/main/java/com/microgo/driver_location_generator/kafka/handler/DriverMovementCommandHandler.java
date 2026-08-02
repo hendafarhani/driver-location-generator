@@ -20,7 +20,7 @@ public class DriverMovementCommandHandler {
 
     @KafkaListener(
             id = "${kafka.listeners.driver-generated.id}",
-            topics = "${kafka.topics.driver-generated}",
+            topics = "${microgo.topics.driver-generated}",
             groupId = "${kafka.consumers.driver-generated.group-id}",
             containerFactory = "driverGeneratedListenerFactory"
     )
@@ -31,7 +31,7 @@ public class DriverMovementCommandHandler {
 
     @KafkaListener(
             id = "${kafka.listeners.reposition-driver-command.id}",
-            topics = "${kafka.topics.reposition-driver-command}",
+            topics = "${microgo.topics.driver-command-reposition}",
             groupId = "${kafka.consumers.reposition-driver-command.group-id}",
             containerFactory = "repositionDriverCommandListenerFactory"
     )
@@ -41,7 +41,7 @@ public class DriverMovementCommandHandler {
 
     @KafkaListener(
             id = "${kafka.listeners.move-to-pickup-command.id}",
-            topics = "${kafka.topics.move-to-pickup-command}",
+            topics = "${microgo.topics.driver-command-move-to-pickup}",
             groupId = "${kafka.consumers.move-to-pickup-command.group-id}",
             containerFactory = "moveToPickupCommandListenerFactory"
     )
@@ -51,7 +51,7 @@ public class DriverMovementCommandHandler {
 
     @KafkaListener(
             id = "${kafka.listeners.start-trip-command.id}",
-            topics = "${kafka.topics.start-trip-command}",
+            topics = "${microgo.topics.driver-command-start-trip}",
             groupId = "${kafka.consumers.start-trip-command.group-id}",
             containerFactory = "startTripCommandListenerFactory"
     )
@@ -61,7 +61,7 @@ public class DriverMovementCommandHandler {
 
     @KafkaListener(
             id = "${kafka.listeners.stop-driver-command.id}",
-            topics = "${kafka.topics.stop-driver-command}",
+            topics = "${microgo.topics.driver-command-stop}",
             groupId = "${kafka.consumers.stop-driver-command.group-id}",
             containerFactory = "stopDriverCommandListenerFactory"
     )

@@ -51,12 +51,12 @@ class DriverMovementEngineTest {
     @BeforeEach
     void setUp() {
         properties = PropertiesFixture.fullyConfigured();
-        properties.setArrivalThresholdMeters(35);
+        properties.setArrivalThresholdMeters(35.0);
         DriverLocationGeneratorProperties.ScenarioConfig concert =
                 new DriverLocationGeneratorProperties.ScenarioConfig();
         concert.setCenterLatitude(51.5560);
         concert.setCenterLongitude(-0.2796);
-        concert.setSpreadKm(3);
+        concert.setSpreadKm(3.0);
         concert.setDemandBiasLatitude(51.5560);
         concert.setDemandBiasLongitude(-0.2796);
         concert.setTrafficMultiplier(0.9);

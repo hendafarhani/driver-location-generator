@@ -11,7 +11,7 @@ public class DriverMovementScheduler {
 
     private final DriverMovementEngine movementEngine;
 
-    @Scheduled(fixedDelayString = "${driver-location-generator.movement-interval-ms:5000}")
+    @Scheduled(fixedDelayString = "${driver-location-generator.movement-interval-ms}")
     public void tick() {
         movementEngine.advanceAllDrivers();
     }

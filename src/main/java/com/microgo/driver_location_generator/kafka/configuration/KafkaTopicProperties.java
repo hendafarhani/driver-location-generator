@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
  * Topic names, bound from the fleet-wide microgo.topics.* keys defined once in
- * centralized-configuration/application.properties.
+ * centralized-config/application.properties.
  *
  * <p>Field names follow the topic string rather than local wording, so
  * driver.zone.entered binds to driverZoneEntered - not driverEnteredZone, which

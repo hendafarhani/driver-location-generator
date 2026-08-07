@@ -1,6 +1,7 @@
 package com.microgo.driver_location_generator.service;
 
 import com.microgo.driver_location_generator.config.DriverLocationGeneratorProperties;
+import com.microgo.driver_location_generator.config.PropertiesFixture;
 import com.microgo.driver_location_generator.domain.DriverGeoState;
 import com.microgo.driver_location_generator.enums.DriverStatus;
 import com.microgo.driver_location_generator.domain.GeoPoint;
@@ -31,7 +32,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,7 +50,7 @@ class DriverMovementEngineTest {
 
     @BeforeEach
     void setUp() {
-        properties = new DriverLocationGeneratorProperties();
+        properties = PropertiesFixture.fullyConfigured();
         properties.setArrivalThresholdMeters(35);
         DriverLocationGeneratorProperties.ScenarioConfig concert =
                 new DriverLocationGeneratorProperties.ScenarioConfig();
@@ -60,7 +60,6 @@ class DriverMovementEngineTest {
         concert.setDemandBiasLatitude(51.5560);
         concert.setDemandBiasLongitude(-0.2796);
         concert.setTrafficMultiplier(0.9);
-        properties.setScenarios(new EnumMap<>(DriverLocationGeneratorProperties.ScenarioKey.class));
         properties.getScenarios().put(DriverLocationGeneratorProperties.ScenarioKey.CONCERT_RAIN, concert);
 
         stateStore = new InMemoryStateStore();

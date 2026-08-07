@@ -24,7 +24,7 @@ public class RideDecisionListener {
 
     @KafkaListener(
             id = "${kafka.listeners.driver-accepted.id}",
-            topics = "${kafka.topics.driver-accepted}",
+            topics = "${microgo.topics.simulation-driver-accepted}",
             groupId = "${kafka.consumers.driver-accepted.group-id}",
             containerFactory = "driverAcceptedListenerFactory"
     )
@@ -38,7 +38,7 @@ public class RideDecisionListener {
 
     @KafkaListener(
             id = "${kafka.listeners.driver-refused.id}",
-            topics = "${kafka.topics.driver-refused}",
+            topics = "${microgo.topics.simulation-driver-refused}",
             groupId = "${kafka.consumers.driver-refused.group-id}",
             containerFactory = "driverRefusedListenerFactory"
     )
@@ -52,7 +52,7 @@ public class RideDecisionListener {
 
     @KafkaListener(
             id = "${kafka.listeners.ride-cancelled.id}",
-            topics = "${kafka.topics.ride-cancelled}",
+            topics = "${microgo.topics.ride-cancelled}",
             groupId = "${kafka.consumers.ride-cancelled.group-id}",
             containerFactory = "rideCancelledListenerFactory"
     )

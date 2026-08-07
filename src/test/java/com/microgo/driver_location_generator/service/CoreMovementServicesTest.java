@@ -1,6 +1,7 @@
 package com.microgo.driver_location_generator.service;
 
 import com.microgo.driver_location_generator.config.DriverLocationGeneratorProperties;
+import com.microgo.driver_location_generator.config.PropertiesFixture;
 import com.microgo.driver_location_generator.domain.DriverGeoState;
 import com.microgo.driver_location_generator.enums.DriverStatus;
 import com.microgo.driver_location_generator.domain.GeoPoint;
@@ -13,7 +14,6 @@ import com.microgo.driver_location_generator.service.serviceimpl.MovementStrateg
 import com.microgo.driver_location_generator.service.strategy.DriverMovementStrategy;
 import org.junit.jupiter.api.Test;
 
-import java.util.EnumMap;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -57,11 +57,10 @@ class CoreMovementServicesTest {
 
     @Test
     void appliesStatusScenarioAndZoneTrafficMultipliers() {
-        DriverLocationGeneratorProperties properties = new DriverLocationGeneratorProperties();
+        DriverLocationGeneratorProperties properties = PropertiesFixture.fullyConfigured();
         DriverLocationGeneratorProperties.ScenarioConfig config =
                 new DriverLocationGeneratorProperties.ScenarioConfig();
         config.setTrafficMultiplier(0.9d);
-        properties.setScenarios(new EnumMap<>(DriverLocationGeneratorProperties.ScenarioKey.class));
         properties.getScenarios().put(DriverLocationGeneratorProperties.ScenarioKey.CONCERT_RAIN, config);
         LondonTrafficModel model = new LondonTrafficModelImpl(properties);
 

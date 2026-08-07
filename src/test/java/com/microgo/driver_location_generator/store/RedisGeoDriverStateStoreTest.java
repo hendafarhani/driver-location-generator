@@ -1,7 +1,7 @@
 package com.microgo.driver_location_generator.store;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.microgo.driver_location_generator.config.DriverLocationGeneratorProperties;
+import com.microgo.driver_location_generator.config.PropertiesFixture;
 import com.microgo.driver_location_generator.domain.DriverGeoState;
 import com.microgo.driver_location_generator.enums.DriverStatus;
 import com.microgo.driver_location_generator.domain.GeoPoint;
@@ -42,7 +42,7 @@ class RedisGeoDriverStateStoreTest {
         store = new RedisGeoDriverStateStore(
                 redisTemplate,
                 objectMapper,
-                new DriverLocationGeneratorProperties());
+                PropertiesFixture.fullyConfigured());
     }
 
     @Test

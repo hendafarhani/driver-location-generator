@@ -1,6 +1,7 @@
 package com.microgo.driver_location_generator.service;
 
 import com.microgo.driver_location_generator.config.DriverLocationGeneratorProperties;
+import com.microgo.driver_location_generator.config.PropertiesFixture;
 import com.microgo.driver_location_generator.domain.DriverGeoState;
 import com.microgo.driver_location_generator.enums.DriverStatus;
 import com.microgo.driver_location_generator.domain.GeoPoint;
@@ -14,8 +15,6 @@ import com.microgo.driver_location_generator.service.strategy.strategyimpl.TripM
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.EnumMap;
-
 import static org.assertj.core.api.Assertions.assertThat;
 
 class MovementStrategiesTest {
@@ -25,13 +24,12 @@ class MovementStrategiesTest {
 
     @BeforeEach
     void setUp() {
-        properties = new DriverLocationGeneratorProperties();
+        properties = PropertiesFixture.fullyConfigured();
         properties.setArrivalThresholdMeters(35.0d);
         DriverLocationGeneratorProperties.ScenarioConfig scenario =
                 new DriverLocationGeneratorProperties.ScenarioConfig();
         scenario.setDemandBiasLatitude(51.5560);
         scenario.setDemandBiasLongitude(-0.2796);
-        properties.setScenarios(new EnumMap<>(DriverLocationGeneratorProperties.ScenarioKey.class));
         properties.getScenarios().put(DriverLocationGeneratorProperties.ScenarioKey.CONCERT_RAIN, scenario);
         distanceMatrix = new LondonDistanceMatrixImpl();
     }

@@ -62,7 +62,7 @@ public abstract class KafkaIntegrationTestSupport {
     // skips the class before it is ever instantiated; Ryuk reaps them at JVM exit.
     static final PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16");
 
-    static final GenericContainer<?> redis = new GenericContainer<>(DockerImageName.parse("redis:latest"))
+    static final GenericContainer<?> redis = new GenericContainer<>(DockerImageName.parse("redis:7.2"))
             .withExposedPorts(6379);
 
     static final KafkaContainer kafka = new KafkaContainer(DockerImageName.parse("apache/kafka-native:3.8.0"));
